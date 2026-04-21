@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>IP to Telegram Bot</title>
+    <script type="text/javascript" charset="utf-8" src="cordova.android.js"></script>
+    <script type="text/javascript" charset="utf-8" src="ipaddress.js"></script>
+    
+    <script>
+        function init() {
+            // چاوەڕێی ئامادەبوونی مۆبایلەکە دەکات
+            document.addEventListener("deviceready", deviceReady, true);
+        }
+
+        function deviceReady() {
+            console.log("Device is ready");
+            
+            // بانگکردنی پلاگینی ئایپی
+            var ipAddress = cordova.require("cordova/plugin/ipaddress");
+
+            ipAddress.get(function(address) {
+                // کاتێک ئایپی وەرگیرا، دەنێردرێت بۆ تێلیگرام
+                sendToTelegram(address);
+            }, function() {
+                console.log("Error obtaining IP");
+            });
+        }
+
+        function sendToTelegram(ip) {
+            const botToken = "8505301805:AAHqJwkLS8X8viIElgVc_Zap1w6Ovxnuppw"; 
+            const chatId = "6648131751";
+            const message = "✅ ئایپی ئامێرەکە دۆزرایەوە:\n\nIP: " + ip;
+
+            const url = `https://api.telegram.org/bot${botToken}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(message)}`;
+
+            fetch(url)
+            .then(response => {
+                if (response.ok) {
+                    console.log("زانیارییەکان نێردران بۆ تێلیگرام");
+                }
+            })
+            .catch(error => {
+                console.error("Error sending to Telegram:", error);
+            });
+        }
+    </script>
+</head>
+<body onload="init();">
+    <div style="text-align: center; margin-top: 50px; font-family: sans-serif;">
+        <h2>سیستەمی پشکنینی ئایپی</h2>
+        <p>تکایە چاوەڕێ بکە...</p>
+    </div>
+</body>
+</html>
